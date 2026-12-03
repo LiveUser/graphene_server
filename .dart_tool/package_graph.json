@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "graphene_server",
-      "version": "0.2.4+25",
+      "version": "0.2.5+26",
       "dependencies": [
         "bson",
         "mimalo",
