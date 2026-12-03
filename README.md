@@ -3,9 +3,7 @@ A GraphQL inspired server. Hecho en 🇵🇷 por Radamés J. Valentín Reyes
 
 ## Major Overhaul
 ~~~
-- This program now sends and recieves data in binary. More speciffically **BSON**. **JSON is no longer the format used.**
-- Can now handle Get requests easily
-- isolateVariables was added to startServer to pass variable values to the isolates (because everything is in another thread)
+- No longer spawns isolates. Newer Flutter versions were throwing errors.
 ~~~
 ## New
 - Switched to BSON file for request and response

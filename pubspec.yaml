@@ -1,6 +1,6 @@
 name: graphene_server
 description: A GraphQL inspired server and BSON based Schema.
-version: 0.2.1+22
+version: 0.2.4+25
 repository: https://github.com/LiveUser/graphene_server
 
 environment:
@@ -8,7 +8,6 @@ environment:
 
 # Add regular dependencies here.
 dependencies:
-  compute: ^1.0.2
   power_plant: ^1.0.2+3
   objective_db: ^0.3.1+25
   bson: ^5.0.8

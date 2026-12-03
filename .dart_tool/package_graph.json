@@ -5,10 +5,9 @@
   "packages": [
     {
       "name": "graphene_server",
-      "version": "0.2.1+22",
+      "version": "0.2.4+25",
       "dependencies": [
         "bson",
-        "compute",
         "mimalo",
         "objective_db",
         "power_plant"
@@ -85,13 +84,6 @@
       "version": "1.0.2+3",
       "dependencies": [
         "normalizer"
-      ]
-    },
-    {
-      "name": "compute",
-      "version": "1.0.2",
-      "dependencies": [
-        "meta"
       ]
     },
     {
@@ -395,11 +387,6 @@
       "dependencies": []
     },
     {
-      "name": "meta",
-      "version": "1.18.2",
-      "dependencies": []
-    },
-    {
       "name": "string_scanner",
       "version": "1.4.1",
       "dependencies": [
@@ -450,6 +437,11 @@
         "source_maps",
         "stack_trace"
       ]
+    },
+    {
+      "name": "meta",
+      "version": "1.18.2",
+      "dependencies": []
     },
     {
       "name": "glob",

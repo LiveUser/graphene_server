@@ -1,8 +1,8 @@
 library graphene_server;
 
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
-import 'package:compute/compute.dart';
 import 'package:bson/bson.dart';
 import 'package:mimalo/mimalo.dart';
 
@@ -91,7 +91,7 @@ Future<void> startServer({
           if(isolateVariables != null){
             variables.addAll(isolateVariables);
           }
-          GetResponse getResponse = await compute(getHandler.handler,variables);
+          GetResponse getResponse = await getHandler.handler(variables);
           request.response.headers.set('Content-Type', getResponse.mimeType.isEmpty ? mimalo(filePathOrExtension: ".html") : getResponse.mimeType);
           request.response.add(getResponse.bytes);
           await request.response.close();
@@ -117,9 +117,9 @@ Future<void> startServer({
           variables.addAll(isolateVariables);
         }
         if(parsedRequest["query"] != null){
-          responseData = (await compute(query.resolver[parsedRequest["query"]]!, variables));
+          responseData = await query.resolver[parsedRequest["query"]]!(variables);
         }else if(parsedRequest["mutation"] != null){
-          responseData = (await compute(mutations.resolver[parsedRequest["mutation"]]!, variables));
+          responseData = await query.resolver[parsedRequest["mutation"]]!(variables);
         }else{
           Map<String,dynamic> error = {
             "error": "No query or mutation found",
